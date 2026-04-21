@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - BéniBiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <h1>BéniBiz</h1>
+    </div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="produits.html">Produits</a>
+      <a href="apropos.html">A propos</a>
+      <a href="faq.html">FAQ</a>
+      <a href="inscription.html" class="btn">Devenir entrepreneur</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Connexion entrepreneur</h2>
+    <p class="sous-titre">Accédez à votre espace BéniBiz</p>
+
+    <div id="login-form" class="formulaire">
+      <label for="email-login">Adresse Email *</label>
+      <input type="email" id="email-login" required placeholder="Ex: contact@monentreprise.bj">
+
+      <label for="password-login">Mot de passe *</label>
+      <input type="password" id="password-login" required placeholder="Votre mot de passe">
+
+      <button type="button" id="btn-login" class="btn">Se connecter</button>
+
+      <p style="text-align:center; margin-top:1rem;">
+        Pas encore de compte ? <a href="inscription.html">Créer un compte</a>
+      </p>
+    </div>
+
+    <p id="message-login"></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 BéniBiz - Fait à Abomey-Calavi pour tout le Bénin</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

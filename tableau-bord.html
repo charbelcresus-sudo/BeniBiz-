@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon espace - BéniBiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <h1>BéniBiz</h1>
+    </div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="produits.html">Produits</a>
+      <a href="tableau-bord.html">Mon espace</a>
+      <a href="publier.html" class="btn">+ Ajouter un produit</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="entete-dashboard">
+      <div>
+        <h2>Bonjour, <span id="nom-entrepreneur">Entrepreneur</span> 👋</h2>
+        <p class="sous-titre">Gérez vos produits publiés sur BéniBiz</p>
+      </div>
+      <button id="btn-deconnexion" class="btn-rouge">Se déconnecter</button>
+    </div>
+
+    <!-- STATS RAPIDES -->
+    <div class="stats">
+      <div class="carte-stat">
+        <h3 id="nb-produits">0</h3>
+        <p>Produits publiés</p>
+      </div>
+      <div class="carte-stat">
+        <h3 id="nb-vues">0</h3>
+        <p>Vues totales</p>
+      </div>
+    </div>
+
+    <!-- LISTE DES PRODUITS DE L'ENTREPRENEUR -->
+    <h3 class="titre-section">Mes produits</h3>
+    <div id="mes-produits" class="liste-produits-dashboard">
+
+    </div>
+    
+    <div id="message-vide" class="message-vide" style="display:none;">
+      <p>Vous n'avez encore publié aucun produit.</p>
+      <a href="publier.html" class="btn">Publier mon premier produit</a>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 BéniBiz - Fait à Abomey-Calavi pour tout le Bénin</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

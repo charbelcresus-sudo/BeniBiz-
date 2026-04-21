@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vérification identité - BéniBiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo"><h1>BéniBiz</h1></div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="produits.html">Produits</a>
+      <a href="tableau-bord.html" class="nav-monespace">Mon espace</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Vérification de votre identité</h2>
+    <p class="sous-titre">Pour publier vos produits sur BéniBiz, nous devons vérifier votre identité. Votre dossier sera examiné sous 24-48h.</p>
+
+    <!-- Message motif rejet -->
+    <div id="motif-rejet" class="erreur" style="display:none;max-width:600px;margin:0 auto 1.5rem auto;padding:1rem;border-radius:8px;font-weight:bold;"></div>
+
+    <!-- Formulaire de vérification -->
+    <form id="form-verification" class="formulaire">
+
+      <h3 style="color:#008751;margin-bottom:1rem;">📋 Informations requises</h3>
+
+      <!-- Photo CNI -->
+      <label for="photo-cni">Photo de votre pièce d'identité * <small>(CNI ou Passeport)</small></label>
+      <input type="file" id="photo-cni" accept="image/*" required>
+      <small>Format JPG ou PNG. La photo doit être lisible et non floutée.</small>
+
+      <!-- Type de paiement -->
+      <label for="type-paiement">Moyen de paiement * <small>(pour vérifier que vous êtes au Bénin)</small></label>
+      <select id="type-paiement" required>
+        <option value="">Choisissez un moyen</option>
+        <option value="mtn">MTN Mobile Money</option>
+        <option value="moov">Moov Money (Flooz)</option>
+        <option value="visa">Carte Visa (banque béninoise)</option>
+      </select>
+
+      <!-- Champs Mobile Money -->
+      <div id="champ-mobile" style="display:none;">
+        <label for="numero-mobile">Numéro MTN/Moov *</label>
+        <input type="tel" id="numero-mobile" placeholder="Ex: +22967000000" pattern="\+229\d{8}">
+        <small>Format : +229 suivi de 8 chiffres</small>
+      </div>
+
+      <!-- Champs Visa -->
+      <div id="champ-visa" style="display:none;">
+        <label for="numero-visa">4 derniers chiffres de la carte *</label>
+        <input type="text" id="numero-visa" placeholder="Ex: 4521" maxlength="4" pattern="\d{4}">
+        <label for="banque-visa">Banque émettrice *</label>
+        <select id="banque-visa">
+          <option value="">Choisissez votre banque</option>
+          <option value="BOA Bénin">BOA Bénin</option>
+          <option value="Ecobank Bénin">Ecobank Bénin</option>
+          <option value="UBA Bénin">UBA Bénin</option>
+          <option value="Orabank Bénin">Orabank Bénin</option>
+          <option value="BSIC Bénin">BSIC Bénin</option>
+          <option value="Autre banque béninoise">Autre banque béninoise</option>
+        </select>
+      </div>
+
+      <!-- Adresse boutique -->
+      <label for="adresse-boutique">Adresse physique de votre boutique/entreprise *</label>
+      <textarea id="adresse-boutique" required rows="3" placeholder="Ex: Quartier Gbèdjromèdé, Rue 123, Cotonou (près du marché Dantokpa)"></textarea>
+      <small>Soyez précis : quartier, rue, repère visible.</small>
+
+      <div style="background:#fff3cd;padding:1rem;border-radius:8px;margin-top:1.5rem;border-left:4px solid #FCD116;">
+        <strong>⚠️ Important :</strong> Vos informations sont confidentielles et ne sont visibles que par l'équipe BéniBiz. Elles servent uniquement à vérifier que vous êtes un entrepreneur réel basé au Bénin.
+      </div>
+
+      <button type="submit" class="btn">📤 Soumettre mon dossier</button>
+    </form>
+
+    <!-- Message de statut -->
+    <p id="msg-verification" style="display:none;max-width:600px;margin:1.5rem auto;padding:1rem;border-radius:8px;text-align:center;font-weight:bold;"></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 BéniBiz - Fait à Abomey-Calavi pour tout le Bénin</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

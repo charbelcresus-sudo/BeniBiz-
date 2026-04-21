@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - BéniBiz</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Styles spécifiques admin */
+    .admin-login-box {
+      max-width: 400px;
+      margin: 4rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    .admin-login-box h2 { color: #008751; margin-bottom: 0.5rem; }
+    .admin-login-box input {
+      width: 100%; padding: 0.8rem; border: 2px solid #ddd;
+      border-radius: 6px; font-size: 1rem; margin: 1rem 0;
+    }
+    .admin-login-box input:focus { border-color: #008751; outline: none; }
+
+    .admin-header {
+      background: #1a1a2e; color: white;
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .admin-header h1 { font-size: 1.4rem; }
+    .admin-header span { color: #FCD116; font-weight: bold; }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem; padding: 1.5rem; background: #f5f5f5;
+    }
+    .admin-stat-card {
+      background: white; padding: 1.2rem; border-radius: 8px;
+      text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-top: 3px solid #008751;
+    }
+    .admin-stat-card h3 { font-size: 2rem; color: #008751; }
+
+    .admin-body { padding: 1.5rem; }
+
+    .filtre-bar {
+      display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center;
+    }
+    .filtre-bar select {
+      padding: 0.6rem 1rem; border: 2px solid #ddd;
+      border-radius: 6px; font-size: 1rem; cursor: pointer;
+    }
+    .filtre-bar select:focus { border-color: #008751; outline: none; }
+
+    .dossier-card {
+      background: white; border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      margin-bottom: 1.2rem; overflow: hidden;
+      border-left: 4px solid #007bff;
+    }
+    .dossier-card:has(.badge-vert) { border-left-color: #008751; }
+    .dossier-card:has(.badge-rouge) { border-left-color: #E8112D; }
+    .dossier-card:has(.badge-gris) { border-left-color: #aaa; }
+
+    .dossier-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; padding: 1rem 1.2rem;
+      background: #f9f9f9; border-bottom: 1px solid #eee;
+      gap: 1rem;
+    }
+    .cni-preview {
+      width: 80px; height: 60px; object-fit: cover;
+      border-radius: 5px; cursor: pointer;
+      border: 2px solid #ddd; transition: 0.2s;
+    }
+    .cni-preview:hover { border-color: #008751; transform: scale(1.05); }
+
+    .dossier-infos { padding: 1rem 1.2rem; }
+    .dossier-infos p { margin-bottom: 0.4rem; font-size: 0.95rem; }
+
+    .dossier-actions {
+      padding: 1rem 1.2rem; background: #f0f8f0;
+      display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center;
+      border-top: 1px solid #eee;
+    }
+    .btn-approuver {
+      background: #008751; color: white; border: none;
+      padding: 0.6rem 1.2rem; border-radius: 6px;
+      cursor: pointer; font-weight: bold; font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .btn-approuver:hover { background: #006b3f; }
+    .btn-rejeter {
+      background: #E8112D; color: white; border: none;
+      padding: 0.6rem 1.2rem; border-radius: 6px;
+      cursor: pointer; font-weight: bold; font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .btn-rejeter:hover { background: #c00e26; }
+
+    /* Badges statut */
+    .badge {
+      font-size: 0.75rem; padding: 0.2rem 0.6rem;
+      border-radius: 20px; font-weight: bold;
+      margin-left: 0.5rem; vertical-align: middle;
+    }
+    .badge-bleu { background: #d1ecf1; color: #0c5460; }
+    .badge-vert { background: #d4edda; color: #155724; }
+    .badge-rouge { background: #f8d7da; color: #721c24; }
+    .badge-gris { background: #e2e3e5; color: #383d41; }
+
+    #msg-admin-login {
+      padding: 0.8rem; border-radius: 6px;
+      margin-top: 1rem; display: none;
+    }
+
+    @media (max-width: 600px) {
+      .dossier-header { flex-direction: column; }
+      .dossier-actions { flex-direction: column; }
+      .dossier-actions > div { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN ADMIN -->
+  <div id="admin-login">
+    <header>
+      <div class="logo"><h1>BéniBiz</h1></div>
+      <nav><a href="index.html">← Retour au site</a></nav>
+    </header>
+    <div class="admin-login-box">
+      <h2>🔐 Panel Admin</h2>
+      <p style="color:#666;font-size:0.9rem;">Accès réservé à l'équipe BéniBiz</p>
+      <input type="password" id="admin-password" placeholder="Mot de passe admin" autocomplete="off">
+      <p id="msg-admin-login"></p>
+      <button id="btn-admin-login" class="btn" style="width:100%;">Se connecter</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD ADMIN -->
+  <div id="admin-dashboard" style="display:none;">
+    <div class="admin-header">
+      <h1>🛡️ BéniBiz Admin</h1>
+      <span>⚠️ Usage local uniquement — Phase 1</span>
+    </div>
+
+    <!-- Stats rapides -->
+    <div class="admin-stats">
+      <div class="admin-stat-card">
+        <h3 id="nb-en-attente">0</h3>
+        <p>En attente</p>
+      </div>
+    </div>
+
+    <div class="admin-body">
+      <div class="filtre-bar">
+        <strong>Filtrer :</strong>
+        <select id="filtre-statut">
+          <option value="en_attente">En attente ⏳</option>
+          <option value="approuve">Approuvés ✅</option>
+          <option value="rejete">Rejetés ❌</option>
+          <option value="tous">Tous</option>
+        </select>
+      </div>
+
+      <div id="liste-dossiers"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

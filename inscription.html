@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devenir entrepreneur - BéniBiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <h1>BéniBiz</h1>
+    </div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="produits.html">Produits</a>
+      <a href="apropos.html">A propos</a>
+      <a href="faq.html">FAQ</a>
+      <a href="connexion.html" class="nav-login">Se connecter</a>
+      <a href="tableau-bord.html" class="nav-monespace">Mon espace</a>
+      <a href="inscription.html" class="btn">Devenir entrepreneur</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Rejoignez la communauté BéniBiz</h2>
+    <p class="sous-titre">Vous vendez un produit ou service au Bénin ? Créez votre vitrine gratuite et touchez plus de clients.</p>
+    
+<div class="phases">
+      <!-- PHASE 1: INSCRIPTION BASIQUE -->
+      <div id="signup-phase" class="phase active formulaire">
+        <h3>1. Créez votre compte entrepreneur</h3>
+        <label for="nom">Nom *</label>
+        <input type="text" id="nom" required placeholder="Ex: Adjoa">
+        
+        <label for="prenom">Prénom *</label>
+        <input type="text" id="prenom" required placeholder="Ex: Kossi">
+        
+        <label for="email-signup">Adresse Email *</label>
+        <input type="email" id="email-signup" required placeholder="Ex: contact@monentreprise.bj">
+        
+        <label for="password">Mot de passe *</label>
+        <input type="password" id="password" required placeholder="Minimum 6 caractères" minlength="6">
+        
+        <label for="confirm-password">Confirmer mot de passe *</label>
+        <input type="password" id="confirm-password" required placeholder="Répétez le mot de passe">
+        
+        <button type="button" id="btn-signup" class="btn">Envoyer code de vérification</button>
+      </div>
+
+      <!-- PHASE 2: VÉRIFICATION CODE -->
+      <div id="verify-phase" class="phase formulaire">
+        <div class="verify-box">
+          <h3>2. Vérifiez votre email</h3>
+          <p>Un code à 6 chiffres a été envoyé à <span id="email-display"></span></p>
+          <p><strong>Code dans CONSOLE F12 pour test</strong></p>
+          <input type="text" id="code-input" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+          <p id="verify-message" class="erreur-verify" style="display:none;"></p>
+          <button type="button" id="btn-verify" class="btn">✅ Vérifier code</button>
+          <button type="button" id="btn-resend" class="btn-resend" disabled>Renvoyer (60s)</button>
+          <div class="progress-resend" id="progress-resend" style="display:none;">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 3: FORMULAIRE BUSINESS -->
+      <form id="business-form" class="phase formulaire" style="display:none;">
+        <h3>3. Complétez profil professionnel</h3>
+        <p><strong>✅ Compte vérifié !</strong> WhatsApp obligatoire (+229xxxxxxxx)</p>
+        
+        <input type="hidden" id="email-business">
+        <input type="hidden" id="password-business">
+        <input type="hidden" id="nom-business">
+        
+        <label for="entreprise">Entreprise / Activité *</label>
+        <input type="text" id="entreprise" required>
+        
+        <label for="whatsapp">WhatsApp * <small>(format exact: +229 suivi 8 chiffres)</small></label>
+        <input type="tel" id="whatsapp" required pattern="\+229\d{8}">
+        
+        <label for="ville">Ville *</label>
+        <select id="ville" required>
+          <option value="">Choisissez</option>
+          <option value="Cotonou">Cotonou</option>
+          <option value="Porto-Novo">Porto-Novo</option>
+          <option value="Parakou">Parakou</option>
+          <option value="Abomey-Calavi">Abomey-Calavi</option>
+          <option value="Bohicon">Bohicon</option>
+          <option value="Natitingou">Natitingou</option>
+          <option value="Djougou">Djougou</option>
+          <option value="Autre">Autre</option>
+        </select>
+        
+        <label for="categorie">Catégorie *</label>
+        <select id="categorie" required>
+          <option value="">Choisissez</option>
+          <option value="Alimentation">Alimentation</option>
+          <option value="Mode">Mode & Beauté</option>
+          <option value="Artisanat">Artisanat</option>
+          <option value="Services">Services</option>
+          <option value="Agriculture">Agriculture</option>
+          <option value="Tech">Tech & Digital</option>
+        </select>
+        
+        <label for="description">Description activité *</label>
+        <textarea id="description" required rows="4"></textarea>
+        
+        <button type="submit" class="btn">🚀 Rejoindre BéniBiz !</button>
+      </form>
+    </div>
+    
+    <p id="message-status"></p>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 BéniBiz - Fait à Abomey-Calavi pour tout le Bénin</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

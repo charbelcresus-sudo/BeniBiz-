@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tous les produits - BéniBiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <h1>BéniBiz</h1>
+    </div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="produits.html">Produits</a>
+      <a href="apropos.html">A propos</a>
+      <a href="faq.html">FAQ</a>
+      <a href="connexion.html" class="nav-login">Se connecter</a>
+      <a href="tableau-bord.html" class="nav-monespace">Mon espace</a>
+      <a href="inscription.html" class="btn">Devenir entrepreneur</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Découvrir les produits & services</h2>
+    
+    <!-- BARRE DE RECHERCHE + FILTRES -->
+    <div class="filtres">
+      <input type="search" id="recherche" placeholder="Rechercher : jus, pagne, coiffure...">
+      <select id="categorie-filtre">
+        <option value="">Toutes les catégories</option>
+        <option value="Alimentation">Alimentation</option>
+        <option value="Mode">Mode & Beauté</option>
+        <option value="Artisanat">Artisanat</option>
+        <option value="Services">Services</option>
+        <option value="Agriculture">Agriculture</option>
+        <option value="Tech">Tech & Digital</option>
+      </select>
+    </div>
+
+    <!-- LISTE DES PRODUITS -->
+    <div id="liste-produits" class="grid-produits">
+      <!-- Les produits de la base de données s'aficheront ici -->
+    </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 BéniBiz - Fait à Abomey-Calavi pour tout le Bénin</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
