@@ -1,2 +1,2 @@
 # BeniBiz-
-Un site pour faciliter le commerce des entrepreneurs 
+Un site pour faciliter le commerce des entrepreneurs au Bénin 
